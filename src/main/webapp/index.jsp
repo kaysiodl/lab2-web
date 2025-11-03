@@ -1,6 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="ru.kaysiodl.bean.ResultsBean" %>
+<script src="${pageContext.request.contextPath}/resources/js/textCounter.js"></script>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -11,7 +12,7 @@
 </head>
 <body>
 <div class="container">
-    <div id="header"><h2>Матвеева Полина Павловна, группа P3215, вариант 73319</h2></div>
+    <div id="header"><h2>Матвеева Полина Павловна, группа P3215, <a href="variant.jsp">вариант 73319</a></h2></div>
     <canvas id="coordinateSystem" width="400px" height="400px"></canvas>
     <form id="pointForm">
         <div class="input-form">
@@ -45,39 +46,11 @@
             </label>
         </div>
 
-        <input type="submit" value="Отправить" id="submitButton">
+        <input type="submit" value="Отправить" id="submitButton" class="navigationButton">
+        <a href="${pageContext.request.contextPath}/table.jsp" id="resultsButton" class="navigationButton">
+            Перейти к результатам
+        </a>
     </form>
-
-    <div class="results">
-        <h3>Результаты попадания</h3>
-        <div class="table">
-            <table id="resultsTable">
-                <thead>
-                    <tr>
-                        <td>X</td>
-                        <td>Y</td>
-                        <td>R</td>
-                        <td>Результат</td>
-                        <td>Время</td>
-                        <td>Время выполнения</td>
-                    </tr>
-                </thead>
-                <tbody>
-                <c:forEach items="${sessionScope.resultsBean.results}" var="result">
-                    <tr class="table-row">
-                        <td>${result.x}</td>
-                        <td>${result.y}</td>
-                        <td>${result.r}</td>
-                        <td>${result.hit}</td>
-                        <td>${result.currentTime}</td>
-                        <td>${result.time}</td>
-                    </tr>
-                </c:forEach>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <button type="button" id="clearButton" class="clear-button">Очистить</button>
 </div>
 </body>
 <script src="${pageContext.request.contextPath}/resources/js/main.js"></script>

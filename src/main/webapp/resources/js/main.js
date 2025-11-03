@@ -74,6 +74,7 @@ submitButton.addEventListener('click', (event) => {
     let isValid = printErrors(data);
     if (isValid) {
         sendToServer(data.x, data.y, data.r);
+        location.href = "table.jsp";
     }
 });
 
@@ -102,7 +103,6 @@ function sendToServer(x, y, r) {
             results.forEach((data) => {
                 let color = data.hit ? 'green' : 'red';
                 drawPoint(x * 20 * 8 / r, -y * 20 * 8 / r, color);
-                addTableRow(data);
             })
         })
         .catch(err => {
@@ -142,6 +142,7 @@ function printError(element, message) {
 function printErrors(data) {
     clearErrors();
     let isValid = true;
+    console.log('data: ', data);
     if (!validate(data.x)) {
         printError(inputX, 'Выберите значение Х');
         isValid = false;
@@ -167,44 +168,5 @@ function clearErrors() {
     document.querySelectorAll('.error-text').forEach(element => element.remove());
 }
 
-function addTableRow(data) {
-    const table = document
-        .getElementById('resultsTable')
-        .getElementsByTagName('tbody')[0];
-    const row = table.insertRow();
-    row.classList.add('table-row');
-
-    addCell(row, data.x);
-    addCell(row, data.y);
-    addCell(row, data.r);
-    addCell(row, data.hit);
-    addCell(row, data.currentTime);
-    addCell(row, data.time);
-}
-
-function addCell(row, value) {
-    const cell = row.insertCell();
-    const text = document.createTextNode(value);
-    cell.appendChild(text);
-}
-
-clearButton.addEventListener('click', () => {
-    document.querySelectorAll('.table-row').forEach(element => element.remove());
-    clearSession().then(() => {
-        draw();
-        drawLabels();
-    });
-});
-
-async function clearSession() {
-    try {
-        await fetch('/lab2/clear', {
-            method: 'POST'
-        });
-        console.log('Сессия очищена');
-    } catch (error) {
-        console.error('Ошибка очистки сессии:', error);
-    }
-}
 
 

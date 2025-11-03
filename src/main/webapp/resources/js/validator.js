@@ -1,5 +1,9 @@
 function validate(value) {
-    return value !== undefined && value !== null && value !== '';
+    return value !== undefined
+        && value !== null
+        && value !== ''
+        && value !== []
+        && value.length > 0
 }
 
 function validateNumber(value) {

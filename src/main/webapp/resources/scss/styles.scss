@@ -1,3 +1,5 @@
+@import "variant.scss";
+
 $primary-color: #d48a8a;
 $secondary-color: #f4acb7;
 $accent-color: #ffcad4;
@@ -160,7 +162,7 @@ input[type="text"], select {
   }
 }
 
-#submitButton {
+.navigationButton {
   @include button-style;
   color: white;
   font-size: 16px;
@@ -170,6 +172,37 @@ input[type="text"], select {
 
   &:hover {
     @include shadow(0.4);
+  }
+}
+
+#resultsButton{
+  text-decoration: none;
+  text-align:  center;
+}
+
+.back-button {
+  @include button-style;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+
+  &:hover {
+    background: linear-gradient(to right, #e895a1, #f4acb7);
+    transform: translateY(-2px);
+    @include shadow(0.4);
+    text-decoration: none;
+    color: white;
+  }
+
+  &::before {
+    content: "←";
+    font-weight: bold;
   }
 }
 
