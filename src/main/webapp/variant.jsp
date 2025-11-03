@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Описание варианта</title>
-  <link rel="stylesheet" href="./resources/css/styles.css">
+  <link rel="stylesheet" href="./resources/css/variant.css">
 </head>
 <body>
 <div class="container">
