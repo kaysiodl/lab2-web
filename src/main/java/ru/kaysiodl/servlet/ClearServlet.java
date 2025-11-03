@@ -10,7 +10,7 @@ import ru.kaysiodl.bean.ResultsBean;
 
 import java.io.IOException;
 
-@WebServlet("/clear")
+@WebServlet(value = "/clear")
 public class ClearServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

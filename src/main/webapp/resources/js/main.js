@@ -22,6 +22,7 @@ function updateData() {
 document.addEventListener('DOMContentLoaded', function () {
     draw();
     drawLabels();
+    restoreState();
 });
 
 const originalStyles = new Map();
@@ -59,6 +60,7 @@ rCheckboxes.forEach(checkbox => {
 
         if (selectedR.length === 1) {
             const value = parseFloat(selectedR[0]);
+            localStorage.setItem('selectedR', JSON.stringify(selectedR));
             animateLabels(value);
         } else {
             draw();
@@ -74,6 +76,7 @@ submitButton.addEventListener('click', (event) => {
     let isValid = printErrors(data);
     if (isValid) {
         sendToServer(data.x, data.y, data.r);
+        location.href = "table.jsp";
     }
 });
 
@@ -102,7 +105,7 @@ function sendToServer(x, y, r) {
             results.forEach((data) => {
                 let color = data.hit ? 'green' : 'red';
                 drawPoint(x * 20 * 8 / r, -y * 20 * 8 / r, color);
-                addTableRow(data);
+                savePointToStorage({x: x * 20 * 8 / r, y: -y * 20 * 8 / r, color: color});
             })
         })
         .catch(err => {
@@ -119,7 +122,6 @@ plot.addEventListener('click', (e) => {
         const rect = plot.getBoundingClientRect();
         const x = round(((e.clientX - rect.left - centerX) / 20 / 8) * selectedR[0], 3);
         const y = -round(((e.clientY - rect.top - centerY) / 20 / 8) * selectedR[0], 3);
-        console.log(x, y)
         sendToServer(x, y, selectedR);
     }
 })
@@ -167,44 +169,37 @@ function clearErrors() {
     document.querySelectorAll('.error-text').forEach(element => element.remove());
 }
 
-function addTableRow(data) {
-    const table = document
-        .getElementById('resultsTable')
-        .getElementsByTagName('tbody')[0];
-    const row = table.insertRow();
-    row.classList.add('table-row');
-
-    addCell(row, data.x);
-    addCell(row, data.y);
-    addCell(row, data.r);
-    addCell(row, data.hit);
-    addCell(row, data.currentTime);
-    addCell(row, data.time);
+function savePointToStorage(point) {
+    const points = JSON.parse(localStorage.getItem('canvasPoints') || '[]');
+    points.push(point);
+    console.log('saving point: ' + JSON.stringify(point));
+    localStorage.setItem('canvasPoints', JSON.stringify(points));
 }
 
-function addCell(row, value) {
-    const cell = row.insertCell();
-    const text = document.createTextNode(value);
-    cell.appendChild(text);
-}
+function restoreState() {
+    const savedR = JSON.parse(localStorage.getItem('selectedR') || '[]');
+    selectedR = savedR;
+    console.log('saved R: ' + JSON.stringify(selectedR));
 
-clearButton.addEventListener('click', () => {
-    document.querySelectorAll('.table-row').forEach(element => element.remove());
-    clearSession().then(() => {
-        draw();
-        drawLabels();
+    rCheckboxes.forEach(checkbox => {
+        checkbox.checked = selectedR.includes(checkbox.value);
     });
-});
 
-async function clearSession() {
-    try {
-        await fetch('/lab2/clear', {
-            method: 'POST'
-        });
-        console.log('Сессия очищена');
-    } catch (error) {
-        console.error('Ошибка очистки сессии:', error);
+    if (selectedR.length === 1) {
+        const value = parseFloat(selectedR[0]);
+        animateLabels(value);
     }
+
+    restorePoints();
 }
 
+function restorePoints() {
+    const points = JSON.parse(localStorage.getItem('canvasPoints') || '[]');
+    console.log('restore points: ' + JSON.stringify(points));
+    points.forEach(point => {
+        console.log('saved point:', point);
+        drawPoint(point.x, point.y, point.color);
+    });
+    ctx.fillStyle = 'black';
+}
 

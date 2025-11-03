@@ -136,17 +136,6 @@ function drawPoint(x, y, color) {
     ctx.fillStyle = 'black';
 }
 
-// function updateLabels(inputR){
-//     ctx.clearRect(centerX - radius - 30, centerY - radius - 30,
-//         2 * radius + 60, 2 * radius + 60);
-//
-//     ctx.fillStyle = "black";
-//     labels.forEach(label => {
-//         ctx.fillText(computeRadius(label.formula, inputR), centerX + label.x + 5, centerY - label.y - 5);
-//         drawPoints(label);
-//     });
-// }
-
 function computeRadius(formula, inputR) {
     let newFormula = formula.replace("R", inputR);
     return eval(newFormula);
