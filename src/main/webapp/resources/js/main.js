@@ -193,6 +193,7 @@ function restoreState() {
     restorePoints();
 }
 
+
 function restorePoints() {
     const points = JSON.parse(localStorage.getItem('canvasPoints') || '[]');
     console.log('restore points: ' + JSON.stringify(points));
