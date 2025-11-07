@@ -1,7 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="ru.kaysiodl.bean.ResultsBean" %>
-<script src="${pageContext.request.contextPath}/resources/js/textCounter.js"></script>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -53,6 +52,13 @@
     </form>
 </div>
 </body>
+<script>
+    const resultsFromBean = [
+        <c:forEach items="${sessionScope.resultsBean.results}" var="result">
+        { x: ${result.x}, y: ${result.y}, r: ${result.r}, hit: ${result.hit} },
+        </c:forEach>
+    ];
+</script>
 <script src="${pageContext.request.contextPath}/resources/js/main.js"></script>
 <script src="${pageContext.request.contextPath}/resources/js/coordinateSystem.js"></script>
 <script src="${pageContext.request.contextPath}/resources/js/validator.js"></script>

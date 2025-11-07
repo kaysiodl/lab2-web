@@ -9,7 +9,6 @@ const radius = 160;
 const centerX = width / 2;
 const centerY = height / 2;
 
-let oldRadius = 'R';
 
 const shapesInfo = {
     fillStyle: 'rgb(243, 176, 176, 0.5)',
@@ -55,6 +54,7 @@ function drawAxes() {
 }
 
 function drawArrows() {
+    ctx.fillStyle = 'black';
     drawLine(width - 10, centerY - 5, width, centerY, 'black', 2);
     drawLine(width - 10, centerY + 5, width, centerY, 'black', 2);
 
@@ -136,78 +136,20 @@ function drawPoint(x, y, color) {
     ctx.fillStyle = 'black';
 }
 
-// function updateLabels(inputR){
-//     ctx.clearRect(centerX - radius - 30, centerY - radius - 30,
-//         2 * radius + 60, 2 * radius + 60);
-//
-//     ctx.fillStyle = "black";
-//     labels.forEach(label => {
-//         ctx.fillText(computeRadius(label.formula, inputR), centerX + label.x + 5, centerY - label.y - 5);
-//         drawPoints(label);
-//     });
-// }
+function updateLabels(inputR){
+    ctx.clearRect(centerX - radius - 30, centerY - radius - 30,
+        2 * radius + 60, 2 * radius + 60);
 
-function computeRadius(formula, inputR) {
-    let newFormula = formula.replace("R", inputR);
-    return eval(newFormula);
-}
-
-function animateLabels(inputR) {
-    fadeOut(() => {
-        fadeIn(inputR);
+    draw();
+    ctx.fillStyle = 'black';
+    labels.forEach(label => {
+        ctx.fillText(computeRadius(label.formula, inputR), centerX + label.x + 5, centerY - label.y - 5);
+        drawPoints(label);
     });
 }
 
-function fadeOut(callback) {
-    let opacity = 1;
-
-    function animate() {
-        opacity -= 0.03;
-
-        draw();
-
-        ctx.font = '18px serif';
-        ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
-        labels.forEach(label => {
-            if (oldRadius === 'R') {
-                ctx.fillText(label.text, centerX + label.x + 5, centerY - label.y - 5)
-            } else {
-                const computedValue = computeRadius(label.formula, oldRadius);
-                ctx.fillText(computedValue, centerX + label.x + 5, centerY - label.y - 5);
-            }
-        });
-
-        if (opacity > 0) {
-            requestAnimationFrame(animate);
-        } else {
-            callback();
-        }
-    }
-
-    requestAnimationFrame(animate);
-}
-
-function fadeIn(inputR) {
-    oldRadius = inputR;
-    let opacity = 0;
-
-    function animate() {
-        opacity += 0.03;
-
-        draw();
-
-        ctx.font = '18px serif';
-        ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
-        labels.forEach(label => {
-            const computedValue = computeRadius(label.formula, inputR);
-            ctx.fillText(computedValue, centerX + label.x + 5, centerY - label.y - 5);
-        });
-
-        if (opacity < 1) {
-            requestAnimationFrame(animate);
-        }
-    }
-
-    requestAnimationFrame(animate);
+function computeRadius(formula, inputR) {
+    let newFormula = formula.replace('R', inputR);
+    return eval(newFormula);
 }
 

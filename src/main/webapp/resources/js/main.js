@@ -22,28 +22,27 @@ function updateData() {
 document.addEventListener('DOMContentLoaded', function () {
     draw();
     drawLabels();
+    const oldR = localStorage.getItem('selectedR')||'R';
+    if  (oldR !== 'R') {
+        console.log(resultsFromBean);
+        updateLabels(parseFloat(oldR));
+        resultsFromBean.forEach(result =>{
+            if (result.r === parseFloat(oldR)) {
+                drawPoint(result.x * 20 * 8 / result.r, -result.y * 20 * 8 / result.r, result.hit ? 'green' : 'red');
+                rCheckboxes.forEach(elem => {elem.checked = parseFloat(elem.getAttribute('value')) === result.r;})
+                selectedR.push(oldR);
+                console.log('восстановленная точка: ',result.x * 20 * 8 / result.r, -result.y * 20 * 8 / result.r,  result.hit ? 'green' : 'red');
+            }
+        });
+    }
 });
 
-const originalStyles = new Map();
-
 xButtons.forEach(button => {
-    originalStyles.set(button, {
-        background: button.style.background,
-        color: button.style.color,
-        borderColor: button.style.borderColor
-    });
-
     button.addEventListener('click', function () {
         xButtons.forEach(btn => {
-            const original = originalStyles.get(btn);
-            btn.style.background = original.background;
-            btn.style.color = original.color;
-            btn.style.borderColor = original.borderColor;
+            btn.classList.remove('active');
         });
-
-        this.style.background = '#c65e6c';
-        this.style.color = 'white';
-        this.style.borderColor = '#c65e6c';
+        this.classList.add('active');
 
         selectedX = this.value;
     });
@@ -59,10 +58,12 @@ rCheckboxes.forEach(checkbox => {
 
         if (selectedR.length === 1) {
             const value = parseFloat(selectedR[0]);
-            animateLabels(value);
+            updateLabels(value);
+            localStorage.setItem('selectedR', JSON.stringify(value));
         } else {
             draw();
             drawLabels();
+            localStorage.setItem('selectedR', 'R');
         }
         console.log('Selected R:', selectedR);
     });

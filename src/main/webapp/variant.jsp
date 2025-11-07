@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="text" uri="http://kaysiodl.ru/text" %>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,7 +12,7 @@
   <div id="header"><h2>Описание варианта 73319</h2></div>
 
   <div class="variant-content">
-    <text-counter id="variantCounter" show="all" excludeSpaces="false">
+    <text:counter id="variantCounter" show="all" excludeSpaces="false">
       Разработать веб-приложение на базе сервлетов и JSP, определяющее попадание точки на координатной плоскости в заданную область.
 
       Приложение должно быть реализовано в соответствии с шаблоном MVC и состоять из следующих элементов:
@@ -56,21 +57,21 @@
       Параметры конфигурации JSP в дескрипторе развёртывания веб-приложения.
       Шаблоны проектирования и архитектурные шаблоны. Использование в веб-приложениях.
       Архитектура веб-приложений. Шаблон MVC. Архитектурные модели Model 1 и Model 2 и их реализация на платформе Java EE.
-    </text-counter>
+    </text:counter>
 
-    <text-counter id="testCounter" show="all" excludeSpaces="true">
+    <text:counter id="testCounter" show="all" excludeSpaces="true">
       Это пример текста для подсчета.
       В нём несколько строк.
       И разные слова!
-    </text-counter>
+    </text:counter>
 
-    <text-counter id="testCounter" show="chars" excludeSpaces="true">
+    <text:counter id="testCounter" show="chars" excludeSpaces="true">
 
 
       a
 
 
-    </text-counter>
+    </text:counter>
 
     <div class="navigation-buttons">
       <a href="${pageContext.request.contextPath}/" class="nav-button">Вернуться на главную</a>

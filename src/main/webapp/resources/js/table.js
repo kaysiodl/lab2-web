@@ -3,6 +3,8 @@ clearButton.addEventListener('click', () => {
     clearSession().then(() => {
         draw();
         drawLabels();
+        resultsFromBean.clear();
+        localStorage.setItem('selectedR', 'R');
     });
 });
 
